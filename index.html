@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="./styles.css?v=20261213b" />
+  <link rel="stylesheet" href="./styles.css?v=20261213c" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 </head>
@@ -530,7 +530,7 @@
 
               <div class="card crimson-bar grow">
                 <div class="card-h">Live 7-Rule Verdict</div>
-                <div id="gt-verdict" style="font-size:15.5px;line-height:1.38;color:var(--ink);"></div>
+                <div id="gt-verdict" style="font-size:18px;line-height:1.32;color:var(--ink);"></div>
               </div>
             </div>
 
@@ -560,9 +560,9 @@
         <div class="s-body">
           <div class="sync-bar">
             <div class="sync-slider-wrap">
-              <span style="font-family:var(--sans);font-size:14.5px;font-weight:700;color:var(--navy);white-space:nowrap;">Amplitude $a$:</span>
+              <span style="font-family:var(--sans);font-size:16.5px;font-weight:700;color:var(--navy);white-space:nowrap;">Amplitude $a$:</span>
               <input type="range" id="sync-a" min="0" max="4.5" step="0.1" value="2.0" />
-              <span class="ctrl-val" id="sync-a-val" style="font-size:19px;min-width:68px;">2.0 mA</span>
+              <span class="ctrl-val" id="sync-a-val" style="font-size:22px;min-width:76px;">2.0 mA</span>
             </div>
             <div class="seg-btns">
               <button class="seg-btn active" data-sync-preset="balanced">Balanced</button>
@@ -570,7 +570,7 @@
               <button class="seg-btn crimson" data-sync-preset="dyskinesia">Dyskinesia</button>
               <button class="seg-btn" data-sync-preset="battery">Battery</button>
             </div>
-            <div id="sync-status" style="font-family:var(--sans);font-size:14px;font-weight:700;color:var(--navy);white-space:nowrap;"></div>
+            <div id="sync-status" style="font-family:var(--sans);font-size:16px;font-weight:700;color:var(--navy);white-space:nowrap;"></div>
           </div>
 
           <div class="plot-box" style="flex: 1 1 0; padding: 8px;">
@@ -755,11 +755,11 @@
             </div>
           </div>
 
-          <div style="margin-top:4px;padding:16px 24px;border-radius:8px;background:var(--gold-soft);border:1.5px solid #DFC37E;border-left:6px solid var(--navy);display:flex;justify-content:space-between;align-items:center;gap:16px;">
-            <div style="font-size:21px;font-weight:700;color:var(--navy);">
+          <div style="margin-top:4px;padding:15px 24px;border-radius:8px;background:var(--gold-soft);border:1.5px solid #DFC37E;border-left:6px solid var(--navy);display:flex;justify-content:space-between;align-items:center;gap:16px;">
+            <div style="font-size:25px;font-weight:700;color:var(--navy);">
               90 years of Wall Street risk math &mdash; <span style="color:var(--crimson);">now illuminating the living brain.</span>
             </div>
-            <div style="font-family:var(--sans);font-size:14px;font-weight:700;color:var(--gold);white-space:nowrap;">QUESTIONS &amp; LIVE DEMO</div>
+            <div style="font-family:var(--sans);font-size:16px;font-weight:700;color:var(--gold);white-space:nowrap;">QUESTIONS &amp; LIVE DEMO</div>
           </div>
         </div>
 
@@ -792,6 +792,6 @@
     <div class="ov-grid" id="overview-grid"></div>
   </div>
 
-  <script src="./app.js?v=20261213b"></script>
+  <script src="./app.js?v=20261213c"></script>
 </body>
 </html>

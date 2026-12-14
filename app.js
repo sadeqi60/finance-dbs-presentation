@@ -470,16 +470,16 @@
             ${m.nobel ? `<span class="p-badge nobel">★ ${m.nobel}</span>` : ""}
             <span class="p-badge crimson">${m.pillar}</span>
           </div>
-          <div style="font-size:22px;font-weight:700;color:var(--navy);line-height:1.18;">${m.who}</div>
-          <div style="font-family:var(--sans);font-size:13.5px;color:var(--slate);margin-top:3px;">${m.field}</div>
+          <div class="tl-who">${m.who}</div>
+          <div class="tl-field">${m.field}</div>
         </div>
         <div style="border-left:1.5px solid var(--border);padding-left:16px;">
-          <div style="font-family:var(--sans);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--navy);margin-bottom:3px;">Finance Origin</div>
-          <div style="font-size:16.5px;line-height:1.34;color:var(--ink);">${m.finance}</div>
+          <div class="tl-lbl" style="color:var(--navy);">Finance Origin</div>
+          <div class="tl-txt">${m.finance}</div>
         </div>
         <div style="border-left:1.5px solid var(--border);padding-left:16px;">
-          <div style="font-family:var(--sans);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--crimson);margin-bottom:3px;">DBS Analogy</div>
-          <div style="font-size:16.5px;line-height:1.34;color:var(--ink);">${m.dbs}</div>
+          <div class="tl-lbl" style="color:var(--crimson);">DBS Analogy</div>
+          <div class="tl-txt">${m.dbs}</div>
         </div>`;
     }
     draw();
@@ -811,10 +811,10 @@
       add(svg, "text", { x: p1.l + pw1 + 8, y: Math.min(p1.t + ph1 - 2, Math.max(p1.t + 12, l.y + 4)), "font-size": 11.5, "font-weight": 700, fill: l.col, class: "sans" }, l.lbl);
     });
     [0, Math.round(yMaxR / 2), Math.round(yMaxR)].forEach((v) => {
-      add(svg, "text", { x: p1.l - 8, y: syR(v) + 4, "text-anchor": "end", "font-size": 11, fill: COL.muted, class: "sans" }, String(v));
+      add(svg, "text", { x: p1.l - 8, y: syR(v) + (v === 0 ? 1 : 4), "text-anchor": "end", "font-size": 12, fill: COL.muted, class: "sans" }, String(v));
     });
     [0, 30, 60, 90].forEach((t) => {
-      add(svg, "text", { x: sxR(t), y: p1.t + ph1 + 15, "text-anchor": "middle", "font-size": 11, fill: COL.muted, class: "sans" }, `t=${t}`);
+      add(svg, "text", { x: t === 0 ? sxR(t) + 12 : sxR(t), y: p1.t + ph1 + 16, "text-anchor": "middle", "font-size": 12, fill: COL.muted, class: "sans" }, `t=${t}`);
     });
 
     // Bottom Left: Pareto Nash Bargaining Frontier
