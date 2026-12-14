@@ -464,21 +464,21 @@
       const m = MILESTONES[activeIdx];
       detail.innerHTML = `
         <div>
-          <div style="display:flex;gap:6px;align-items:center;margin-bottom:4px;flex-wrap:wrap;">
+          <div style="display:flex;gap:6px;align-items:center;margin-bottom:5px;flex-wrap:wrap;">
             <span class="p-badge">${m.year}</span>
             ${m.nobel ? `<span class="p-badge nobel">★ ${m.nobel}</span>` : ""}
             <span class="p-badge crimson">${m.pillar}</span>
           </div>
-          <div style="font-size:19px;font-weight:700;color:var(--navy);line-height:1.2;">${m.who}</div>
-          <div style="font-family:var(--sans);font-size:12px;color:var(--slate);margin-top:3px;">${m.field}</div>
+          <div style="font-size:22px;font-weight:700;color:var(--navy);line-height:1.18;">${m.who}</div>
+          <div style="font-family:var(--sans);font-size:13.5px;color:var(--slate);margin-top:3px;">${m.field}</div>
         </div>
-        <div style="border-left:1px solid var(--border);padding-left:16px;">
-          <div style="font-family:var(--sans);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--navy);margin-bottom:3px;">Financial Milestone</div>
-          <div style="font-size:14.5px;line-height:1.38;color:var(--ink);">${m.finance}</div>
+        <div style="border-left:1.5px solid var(--border);padding-left:16px;">
+          <div style="font-family:var(--sans);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--navy);margin-bottom:3px;">Finance Origin</div>
+          <div style="font-size:16.5px;line-height:1.34;color:var(--ink);">${m.finance}</div>
         </div>
-        <div style="border-left:1px solid var(--border);padding-left:16px;">
-          <div style="font-family:var(--sans);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--crimson);margin-bottom:3px;">DBS Feasibility Translation</div>
-          <div style="font-size:14.5px;line-height:1.38;color:var(--ink);">${m.dbs}</div>
+        <div style="border-left:1.5px solid var(--border);padding-left:16px;">
+          <div style="font-family:var(--sans);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--crimson);margin-bottom:3px;">DBS Analogy</div>
+          <div style="font-size:16.5px;line-height:1.34;color:var(--ink);">${m.dbs}</div>
         </div>`;
     }
     draw();
@@ -577,8 +577,8 @@
     const sx1 = lin(0, 5.2, p1.l, p1.l + pw);
     const sy1 = lin(0, 1.05, p1.t + ph1, p1.t);
 
-    add(svg, "text", { x: p1.l, y: 20, "font-size": 12.8, "font-weight": 700, fill: COL.navy, class: "sans" },
-      `A. Causal β Envelope Distribution at a = ${a.toFixed(1)} mA — Heavy GPD Tail vs. Naive Gaussian`);
+    add(svg, "text", { x: p1.l, y: 21, "font-size": 14.5, "font-weight": 700, fill: COL.navy, class: "sans" },
+      `A. Causal β Distribution (a = ${a.toFixed(1)} mA) — Heavy GPD Tail vs. Gaussian`);
     add(svg, "rect", { x: p1.l, y: p1.t, width: pw, height: ph1, fill: COL.white, stroke: COL.silver });
 
     const sdG = 0.34 + 0.24 * Math.exp(-0.25 * a);
@@ -628,8 +628,8 @@
     const sx2 = lin(0, 4.5, p2.l, p2.l + pw);
     const sy2 = lin(0, 100, p2.t + ph2, p2.t);
 
-    add(svg, "text", { x: p2.l, y: p2.t - 10, "font-size": 12.8, "font-weight": 700, fill: COL.navy, class: "sans" },
-      "B. Poisson Cluster Breach Probability P(≥1 Extreme Burst in 10 s) vs. Risk Budget ε = 10%");
+    add(svg, "text", { x: p2.l, y: p2.t - 10, "font-size": 14.5, "font-weight": 700, fill: COL.navy, class: "sans" },
+      "B. 10-Second Extreme Burst Breach Risk vs. Budget ε = 10%");
     add(svg, "rect", { x: p2.l, y: p2.t, width: pw, height: ph2, fill: COL.white, stroke: COL.silver });
 
     // Safe risk-budget region below 10% (label in open upper-right corner, zero curve/cursor overlap)
@@ -683,8 +683,8 @@
     const p1 = { l: 56, r: 24, t: 32, b: 238 };
     const pw = W - p1.l - p1.r, ph1 = H - p1.t - p1.b;
 
-    add(svg, "text", { x: p1.l, y: 20, "font-size": 12.6, "font-weight": 700, fill: COL.navy, class: "sans" },
-      `A. Recombining CRR Binomial Lattice (100 ms steps, a = ${a.toFixed(1)} mA, K = ${K.toFixed(2)}×)`);
+    add(svg, "text", { x: p1.l, y: 21, "font-size": 14.5, "font-weight": 700, fill: COL.navy, class: "sans" },
+      `A. CRR Binomial Lattice (100 ms steps · a = ${a.toFixed(1)} mA · K = ${K.toFixed(2)}×)`);
     add(svg, "rect", { x: p1.l, y: p1.t, width: pw, height: ph1, fill: COL.white, stroke: COL.silver });
 
     // Legend inside top-left of tree panel
@@ -733,8 +733,8 @@
     const yMax2 = Math.max(0.45, ...gridA.map((d) => d.am)) * 1.15;
     const sy2 = lin(0, yMax2, p2.t + ph2, p2.t);
 
-    add(svg, "text", { x: p2.l, y: p2.t - 10, "font-size": 12.6, "font-weight": 700, fill: COL.navy, class: "sans" },
-      "B. Option Value vs. Amplitude — Gold Shaded Spread = Value of Adaptive DBS (Am − Eu)");
+    add(svg, "text", { x: p2.l, y: p2.t - 10, "font-size": 14.5, "font-weight": 700, fill: COL.navy, class: "sans" },
+      "B. Option Value vs. Amplitude — Gold Band = Value of aDBS (Am − Eu)");
     add(svg, "rect", { x: p2.l, y: p2.t, width: pw, height: ph2, fill: COL.white, stroke: COL.silver });
 
     const band = [...gridA.map((d) => [sx2(d.a), sy2(d.am)]), ...gridA.slice().reverse().map((d) => [sx2(d.a), sy2(d.eu)])];
@@ -785,8 +785,8 @@
     const sxR = lin(0, res.T, p1.l, p1.l + pw1);
     const syR = lin(0, yMaxR, p1.t + ph1, p1.t);
 
-    add(svg, "text", { x: p1.l, y: 20, "font-size": 12.6, "font-weight": 700, fill: COL.navy, class: "sans" },
-      "A. Multi-Armed Bandit Regret Race (90 Two-Second LFP Windows) — Lower & Flatter is Better");
+    add(svg, "text", { x: p1.l, y: 21, "font-size": 14.5, "font-weight": 700, fill: COL.navy, class: "sans" },
+      "A. Bandit Regret Race (90 Windows) — Lower & Flatter Wins");
     add(svg, "rect", { x: p1.l, y: p1.t, width: pw1, height: ph1, fill: COL.white, stroke: COL.silver });
 
     const stratDefs = [
@@ -887,11 +887,11 @@
 
     panels.forEach((p) => {
       add(svg, "rect", { x: p.x, y: 0, width: p.w, height: H, rx: 8, fill: COL.white, stroke: COL.silver });
-      add(svg, "rect", { x: p.x, y: 0, width: p.w, height: 34, rx: 8, fill: p.col });
-      add(svg, "rect", { x: p.x, y: 24, width: p.w, height: 10, fill: p.col });
-      add(svg, "text", { x: p.x + 14, y: 22, "font-size": 12.2, "font-weight": 700, fill: COL.white, class: "sans" }, p.title);
-      add(svg, "rect", { x: p.x + 12, y: 44, width: p.w - 24, height: 30, rx: 5, fill: p.bg });
-      add(svg, "text", { x: p.x + p.w / 2, y: 63, "text-anchor": "middle", "font-size": 12.2, "font-weight": 700, fill: p.col, class: "sans" }, p.kpi);
+      add(svg, "rect", { x: p.x, y: 0, width: p.w, height: 36, rx: 8, fill: p.col });
+      add(svg, "rect", { x: p.x, y: 26, width: p.w, height: 10, fill: p.col });
+      add(svg, "text", { x: p.x + 14, y: 24, "font-size": 13.5, "font-weight": 700, fill: COL.white, class: "sans" }, p.title);
+      add(svg, "rect", { x: p.x + 10, y: 44, width: p.w - 20, height: 32, rx: 5, fill: p.bg });
+      add(svg, "text", { x: p.x + p.w / 2, y: 65, "text-anchor": "middle", "font-size": 13.5, "font-weight": 700, fill: p.col, class: "sans" }, p.kpi);
     });
 
     const aGrid = [];
