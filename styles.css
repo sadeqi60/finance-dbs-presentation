@@ -493,6 +493,91 @@ html, body {
 .katex { font-size: 1.04em; }
 .eq-box .katex { font-size: 1.06em; }
 
+/* ── Click-to-Expand / Click-Again-to-Restore Zoom on All Boxes ─────────── */
+.card, .cover-pillar, .eq-box, .plot-box, .tl-detail {
+  cursor: zoom-in;
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.card:hover, .cover-pillar:hover, .eq-box:hover, .plot-box:hover, .tl-detail:hover {
+  box-shadow: 0 6px 20px rgba(11, 29, 58, 0.10);
+}
+.zoom-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 29, 58, 0.34);
+  backdrop-filter: blur(4px);
+  z-index: 45;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+.zoom-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: zoom-out;
+}
+.zoom-placeholder {
+  visibility: hidden;
+  pointer-events: none;
+}
+.is-zoomed {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 60 !important;
+  cursor: zoom-out !important;
+  box-shadow: 0 28px 72px rgba(11, 29, 58, 0.28), 0 0 0 2.5px var(--navy) !important;
+  animation: zoomPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes zoomPop {
+  from { opacity: 0.7; transform: translate(-50%, -50%) scale(0.92); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+.card.is-zoomed, .cover-pillar.is-zoomed, .tl-detail.is-zoomed {
+  width: 1120px !important;
+  max-height: 650px !important;
+  height: auto !important;
+  padding: 28px 36px !important;
+  overflow: auto !important;
+  gap: 14px !important;
+}
+.card.is-zoomed .card-h { font-size: 19px; }
+.card.is-zoomed p, .card.is-zoomed li { font-size: 24px; line-height: 1.4; }
+.card.is-zoomed ul { gap: 12px; }
+.card.is-zoomed .etbl { font-size: 21px; }
+.card.is-zoomed .etbl th { font-size: 16px; padding: 10px 14px; }
+.card.is-zoomed .etbl td { padding: 10px 14px; }
+.card.is-zoomed .kpi-lbl { font-size: 14.5px; }
+.card.is-zoomed .kpi-val { font-size: 36px; }
+.card.is-zoomed .ctrl-top { font-size: 18px; }
+.card.is-zoomed .ctrl-val { font-size: 22px; }
+.card.is-zoomed .seg-btn { font-size: 16px; padding: 7px 14px; }
+.card.is-zoomed #gt-verdict { font-size: 21px !important; line-height: 1.45 !important; }
+
+.cover-pillar.is-zoomed .cp-num { font-size: 16px; }
+.cover-pillar.is-zoomed .cp-t { font-size: 38px; }
+.cover-pillar.is-zoomed .cp-d { font-size: 23px; }
+.cover-pillar.is-zoomed .cp-q { font-size: 24px; padding-top: 14px; }
+
+.eq-box.is-zoomed {
+  width: 1120px !important;
+  max-height: 520px !important;
+  padding: 36px 40px !important;
+  font-size: 26px !important;
+  overflow: auto !important;
+}
+.plot-box.is-zoomed {
+  width: 1240px !important;
+  height: 675px !important;
+  padding: 16px 20px !important;
+}
+.tl-detail.is-zoomed {
+  grid-template-columns: 320px 1fr 1fr !important;
+  gap: 24px !important;
+}
+.tl-detail.is-zoomed div { font-size: 19px !important; line-height: 1.4 !important; }
+
 @media print {
   html, body { overflow: visible; background: #fff; }
   .deck-progress, .deck-hud, .overview-modal { display: none !important; }

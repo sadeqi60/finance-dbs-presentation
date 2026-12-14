@@ -296,6 +296,7 @@
   }
 
   function goTo(idx, updateHash = true) {
+    closeZoom();
     const n = Math.max(0, Math.min(slides.length - 1, idx));
     current = n;
     slides.forEach((sl, i) => sl.classList.toggle("active", i === n));
@@ -336,7 +337,7 @@
   });
   document.addEventListener("keydown", (e) => {
     if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
-    if (e.key === "Escape") { ovModal.classList.remove("open"); return; }
+    if (e.key === "Escape") { if (zoomedEl) { closeZoom(); return; } ovModal.classList.remove("open"); return; }
     if (e.key === "g" || e.key === "G") { ovModal.classList.toggle("open"); return; }
     if (e.key === "f" || e.key === "F") { fsBtn.click(); return; }
     if (ovModal.classList.contains("open")) return;
@@ -1015,6 +1016,58 @@
     }
   }
 
+  // ── Click-to-Expand / Click-Again-to-Restore Box Zoom ────────────────────
+  let zoomedEl = null;
+  let zoomPlaceholder = null;
+  const zoomBackdrop = document.createElement("div");
+  zoomBackdrop.className = "zoom-backdrop";
+  zoomBackdrop.id = "zoom-backdrop";
+  stage.appendChild(zoomBackdrop);
+
+  function closeZoom() {
+    if (!zoomedEl) return;
+    zoomedEl.classList.remove("is-zoomed");
+    if (zoomPlaceholder && zoomPlaceholder.parentNode) {
+      zoomPlaceholder.parentNode.removeChild(zoomPlaceholder);
+    }
+    zoomedEl = null;
+    zoomPlaceholder = null;
+    zoomBackdrop.classList.remove("open");
+  }
+
+  function toggleZoom(box) {
+    if (zoomedEl === box) { closeZoom(); return; }
+    closeZoom();
+    const rect = box.getBoundingClientRect();
+    const scaleMatch = /scale\(([\d.]+)\)/.exec(stage.style.transform || "");
+    const sc = scaleMatch ? parseFloat(scaleMatch[1]) || 1 : 1;
+    const ph = document.createElement("div");
+    ph.className = "zoom-placeholder";
+    ph.style.width = `${(rect.width / sc).toFixed(1)}px`;
+    ph.style.height = `${(rect.height / sc).toFixed(1)}px`;
+    const cs = getComputedStyle(box);
+    ph.style.flex = cs.flex;
+    box.parentNode.insertBefore(ph, box);
+    zoomPlaceholder = ph;
+    zoomedEl = box;
+    box.classList.add("is-zoomed");
+    zoomBackdrop.classList.add("open");
+  }
+
+  zoomBackdrop.addEventListener("click", closeZoom);
+
+  function initBoxZoom() {
+    const boxes = document.querySelectorAll(".slide .card, .slide .cover-pillar, .slide .eq-box, .slide .plot-box, .slide .tl-detail");
+    boxes.forEach((box) => {
+      box.addEventListener("click", (e) => {
+        // Never hijack sliders, preset buttons, links, or clickable SVG timeline nodes
+        if (e.target.closest('input, button, select, textarea, a, label, g[style*="cursor:pointer"]')) return;
+        e.stopPropagation();
+        toggleZoom(box);
+      });
+    });
+  }
+
   // ── Boot ─────────────────────────────────────────────────────────────────
   buildOverview();
   scaleStage();
@@ -1022,6 +1075,7 @@
   renderArchDiagram();
   wireControls();
   syncAllInteractive();
+  initBoxZoom();
 
   const m = /^#slide-(\d+)$/.exec(location.hash || "");
   goTo(m ? parseInt(m[1], 10) - 1 : 0, false);
