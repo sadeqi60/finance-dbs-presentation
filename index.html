@@ -8,11 +8,70 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="./styles.css?v=20261213c" />
+  <link rel="stylesheet" href="./styles.css?v=20261215a" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 </head>
 <body>
+  <!-- Reusable Duotone Editorial Icon Sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="ico-scale" viewBox="0 0 24 24">
+      <path d="M12 3v18M5 7h14M8 21h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <path d="M5 7l-3 6a3 3 0 0 0 6 0L5 7zm14 0l-3 6a3 3 0 0 0 6 0l-3-6z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-shield" viewBox="0 0 24 24">
+      <path d="M12 2.5l7.5 3v6.2c0 4.6-3.2 8.2-7.5 9.8-4.3-1.6-7.5-5.2-7.5-9.8V5.5l7.5-3z" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M8.5 12.2l2.4 2.4 4.8-5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </symbol>
+    <symbol id="ico-wave" viewBox="0 0 24 24">
+      <path d="M2 16c2.5 0 3.5-8 6-8s3.5 9 6 9 3-11 5.5-11c1.2 0 2 1.8 2.5 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+      <circle cx="19.5" cy="6" r="2.4" fill="#B81D33"/>
+    </symbol>
+    <symbol id="ico-tree" viewBox="0 0 24 24">
+      <path d="M4 12h4l4-6h6M8 12l4 6h6M12 6l4 6-4 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="4" cy="12" r="2.2" fill="currentColor"/>
+      <circle cx="12" cy="6" r="2.2" fill="#B81D33"/>
+      <circle cx="12" cy="18" r="2.2" fill="currentColor"/>
+      <circle cx="19" cy="6" r="2.3" fill="#B81D33"/>
+      <circle cx="19" cy="18" r="2.2" fill="currentColor"/>
+    </symbol>
+    <symbol id="ico-crown" viewBox="0 0 24 24">
+      <path d="M3 17l2-9 4.5 4L12 5l2.5 7L19 8l2 9H3z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ico-bolt" viewBox="0 0 24 24">
+      <path d="M13 2L4.5 13.5h6.2L9.5 22l9.5-12h-6.2L13 2z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-brain" viewBox="0 0 24 24">
+      <path d="M9.5 4a3.5 3.5 0 0 0-3.3 2.4A3.3 3.3 0 0 0 4 9.5c0 1.2.6 2.2 1.5 2.8A3.4 3.4 0 0 0 7 18.5a3.2 3.2 0 0 0 2.5 1.5V4zm5 0a3.5 3.5 0 0 1 3.3 2.4A3.3 3.3 0 0 1 20 9.5c0 1.2-.6 2.2-1.5 2.8A3.4 3.4 0 0 1 17 18.5a3.2 3.2 0 0 1-2.5 1.5V4z" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M12 3v18" stroke="#B81D33" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ico-lock" viewBox="0 0 24 24">
+      <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2"/>
+      <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2" fill="none"/>
+      <circle cx="12" cy="15.5" r="1.4" fill="currentColor"/>
+    </symbol>
+    <symbol id="ico-cohort" viewBox="0 0 24 24">
+      <circle cx="12" cy="7" r="3" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="5.5" cy="10" r="2.2" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="18.5" cy="10" r="2.2" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M7.5 19c0-2.6 2-4.2 4.5-4.2s4.5 1.6 4.5 4.2M2.5 19c0-1.9 1.3-3.1 3-3.1M21.5 19c0-1.9-1.3-3.1-3-3.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="ico-sliders" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="9" cy="7" r="2.3" fill="#FFFFFF" stroke="currentColor" stroke-width="2"/>
+      <circle cx="16" cy="12" r="2.3" fill="#B81D33" stroke="#B81D33" stroke-width="1.5"/>
+      <circle cx="11" cy="17" r="2.3" fill="#FFFFFF" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="ico-target" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="12" cy="12" r="1.8" fill="#B81D33"/>
+    </symbol>
+    <symbol id="ico-spark" viewBox="0 0 24 24">
+      <path d="M12 2.5l2.3 6.2 6.2 2.3-6.2 2.3L12 19.5l-2.3-6.2-6.2-2.3 6.2-2.3L12 2.5z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
   <div class="deck-progress" id="deck-progress" title="Click to jump">
     <div class="deck-progress-fill" id="deck-progress-fill"></div>
   </div>
@@ -30,13 +89,54 @@
         </div>
 
         <div class="cover-hero">
-          <h1 class="cover-h1">
-            Wall Street Mathematics for the <span class="accent">Living Brain</span>
-          </h1>
-          <p class="cover-sub">
-            Applying <b>Extreme Value Theory</b>, <b>Binomial &amp; Option Theory</b>, and <b>Game &amp; Bandit Theory</b> to
-            sensing DBS&mdash;proven in a single-subject feasibility study, ready to scale to a multi-subject cohort.
-          </p>
+          <div class="cover-head-row">
+            <div style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:12px;">
+              <h1 class="cover-h1">
+                Wall Street Mathematics for the <span class="accent">Living Brain</span>
+              </h1>
+              <p class="cover-sub">
+                Applying <b>Extreme Value Theory</b>, <b>Binomial &amp; Option Theory</b>, and <b>Game &amp; Bandit Theory</b> to
+                sensing DBS&mdash;proven in a single-subject feasibility study, ready to scale to a multi-subject cohort.
+              </p>
+            </div>
+            <!-- Signature Editorial Emblem: Living Brain × DBS Lead × Wall Street Market Signal -->
+            <svg class="cover-emblem" viewBox="0 0 240 160" aria-label="Wall Street Finance meets Deep Brain Stimulation emblem">
+              <defs>
+                <linearGradient id="embBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#EEF2F7"/>
+                </linearGradient>
+              </defs>
+              <rect x="4" y="4" width="232" height="152" rx="16" fill="url(#embBg)" stroke="#D6DDE6" stroke-width="1.8"/>
+              <!-- Subtle Wall Street Candlesticks on Left -->
+              <g opacity="0.88">
+                <line x1="28" y1="92" x2="28" y2="124" stroke="#0B1D3A" stroke-width="2"/>
+                <rect x="23" y="100" width="10" height="16" rx="2" fill="#0B1D3A"/>
+                <line x1="46" y1="74" x2="46" y2="112" stroke="#146B6B" stroke-width="2"/>
+                <rect x="41" y="82" width="10" height="20" rx="2" fill="#146B6B"/>
+                <line x1="64" y1="54" x2="64" y2="96" stroke="#C9972C" stroke-width="2"/>
+                <rect x="59" y="64" width="10" height="22" rx="2" fill="#C9972C"/>
+                <line x1="82" y1="38" x2="82" y2="86" stroke="#B81D33" stroke-width="2"/>
+                <rect x="77" y="46" width="10" height="24" rx="2" fill="#B81D33"/>
+              </g>
+              <!-- Bridge Wave (Finance Tick -> Neural LFP) -->
+              <path d="M18 118 Q48 92 78 68 T132 76 T174 62 T218 82" fill="none" stroke="#B81D33" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Stylized Living Brain Silhouette on Right -->
+              <path d="M152 34 C132 34 120 48 122 65 C114 72 114 88 124 96 C126 112 140 120 156 118 C164 124 182 124 192 114 C206 110 214 94 208 80 C214 66 206 48 192 42 C182 32 164 30 152 34 Z" fill="#FFFFFF" stroke="#0B1D3A" stroke-width="2.6" stroke-linejoin="round"/>
+              <!-- Brain Gyri Subtle Arcs -->
+              <path d="M138 58 Q150 50 158 60 M136 86 Q148 78 158 88 M174 58 Q186 52 194 64 M174 88 Q186 82 194 94" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+              <!-- Golden DBS Directional Lead Implanted into Brain -->
+              <line x1="164" y1="16" x2="164" y2="96" stroke="#9E6F12" stroke-width="4.2" stroke-linecap="round"/>
+              <rect x="160.5" y="64" width="7" height="6" rx="1.5" fill="#0B1D3A"/>
+              <rect x="160.5" y="74" width="7" height="6" rx="1.5" fill="#B81D33"/>
+              <rect x="160.5" y="84" width="7" height="6" rx="1.5" fill="#0B1D3A"/>
+              <!-- Pulsing Neural Activation Rings -->
+              <circle cx="164" cy="77" r="14" fill="none" stroke="#B81D33" stroke-width="1.6" stroke-dasharray="3 3" opacity="0.75"/>
+              <circle class="pulse-dot" cx="164" cy="77" r="5" fill="#B81D33"/>
+              <!-- Caption -->
+              <text x="120" y="144" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0B1D3A" class="sans">FINANCE RISK MATH  ↔  250 Hz LFP</text>
+            </svg>
+          </div>
 
           <div class="cover-tagbar">
             <span class="p-badge">Single-Subject 250 Hz LFP Feasibility</span>
@@ -47,19 +147,28 @@
 
           <div class="cover-pillars">
             <div class="cover-pillar">
-              <div class="cp-num">Pillar 1 &middot; NeuroRisk</div>
+              <div class="cp-head">
+                <div class="cp-num">Pillar 1 &middot; NeuroRisk</div>
+                <svg class="cp-ico" style="color:var(--navy)"><use href="#ico-shield"/></svg>
+              </div>
               <div class="cp-t">Extreme Value Theory</div>
               <div class="cp-d">VaR, Expected Shortfall (CVaR) &amp; GPD burst tails.</div>
               <div class="cp-q">&ldquo;Guard against the worst 5% of bursts.&rdquo;</div>
             </div>
             <div class="cover-pillar gold">
-              <div class="cp-num">Pillar 2 &middot; Options &amp; Lattices</div>
+              <div class="cp-head">
+                <div class="cp-num">Pillar 2 &middot; Options &amp; Lattices</div>
+                <svg class="cp-ico" style="color:var(--gold)"><use href="#ico-tree"/></svg>
+              </div>
               <div class="cp-t">Binomial &amp; Option Theory</div>
               <div class="cp-d">CRR trees, American early exercise &amp; aDBS pricing.</div>
               <div class="cp-q">&ldquo;Price the exact value of adaptive DBS.&rdquo;</div>
             </div>
             <div class="cover-pillar red">
-              <div class="cp-num">Pillar 3 &middot; neuroReader</div>
+              <div class="cp-head">
+                <div class="cp-num">Pillar 3 &middot; neuroReader</div>
+                <svg class="cp-ico" style="color:var(--crimson)"><use href="#ico-crown"/></svg>
+              </div>
               <div class="cp-t">Game &amp; Bandit Theory</div>
               <div class="cp-d">Safe-UCB, Minimax, Nash Bargaining &amp; Stackelberg.</div>
               <div class="cp-q">&ldquo;Test smarter &amp; balance competing goals.&rdquo;</div>
@@ -87,7 +196,7 @@
         <div class="s-body">
           <div class="grid-2">
             <div class="card navy-bar">
-              <div class="card-h">Finance &harr; Sensing DBS Mapping</div>
+              <div class="card-h"><svg class="ch-ico"><use href="#ico-scale"/></svg>Finance &harr; Sensing DBS Mapping</div>
               <table class="etbl">
                 <thead>
                   <tr><th style="width:45%">Quantitative Finance</th><th>DBS Neurology</th></tr>
@@ -105,7 +214,7 @@
 
             <div class="col">
               <div class="card gold-bar grow">
-                <div class="card-h">Why Financial Math Beats Simple Averages</div>
+                <div class="card-h"><svg class="ch-ico"><use href="#ico-spark"/></svg>Why Financial Math Beats Simple Averages</div>
                 <ul>
                   <li><b>Averages hide crises:</b> Patients suffer in the worst 5% burst tail &rarr; <b>Extreme Value Theory</b>.</li>
                   <li><b>Adaptivity has a price:</b> On-demand aDBS beats passive cDBS like an <b>American option</b>.</li>
@@ -114,8 +223,29 @@
               </div>
 
               <div class="card crimson-bar">
-                <div class="card-h">The Core Physiological Trade-Off</div>
-                <p>Higher amplitude $a$ calms $\beta$ (<b>benefit</b>), but triggers FTG at $f_{\mathrm{stim}}/2$ (<b>dyskinesia risk</b>) and drains battery ($a^2$).</p>
+                <div class="card-h"><svg class="ch-ico"><use href="#ico-bolt"/></svg>The Core Physiological Trade-Off</div>
+                <div class="card-art-row">
+                  <div class="card-art-text">
+                    <p>Higher amplitude $a$ calms $\beta$ (<b>benefit</b>), but triggers FTG at $f_{\mathrm{stim}}/2$ (<b>dyskinesia risk</b>) and drains battery ($a^2$).</p>
+                  </div>
+                  <!-- Editorial Balance-Scale Cartoon: Calm Beta vs FTG + Battery -->
+                  <svg class="spot-art" width="144" height="92" viewBox="0 0 150 96" aria-label="Balance scale cartoon between beta benefit and FTG plus battery cost">
+                    <rect x="2" y="2" width="146" height="92" rx="10" fill="#FFFFFF" stroke="#E7C3C9" stroke-width="1.4"/>
+                    <!-- Fulcrum -->
+                    <polygon points="75,54 63,80 87,80" fill="#0B1D3A"/>
+                    <line x1="54" y1="80" x2="96" y2="80" stroke="#0B1D3A" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Tilted Beam -->
+                    <line x1="22" y1="44" x2="128" y2="56" stroke="#9E6F12" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle cx="75" cy="50" r="4.5" fill="#C9972C" stroke="#FFFFFF" stroke-width="1.5"/>
+                    <!-- Left Pan: Calm Beta (Teal) -->
+                    <rect x="10" y="16" width="48" height="24" rx="6" fill="#EEF7F7" stroke="#146B6B" stroke-width="1.6"/>
+                    <text x="34" y="32" text-anchor="middle" font-size="9.8" font-weight="700" fill="#146B6B" class="sans">−β Calm</text>
+                    <!-- Right Pan: FTG + Battery (Crimson) -->
+                    <rect x="88" y="26" width="52" height="24" rx="6" fill="#FBF0F2" stroke="#B81D33" stroke-width="1.6"/>
+                    <text x="114" y="42" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B81D33" class="sans">FTG + a²</text>
+                    <text x="75" y="90" text-anchor="middle" font-size="9.2" font-weight="700" fill="#64748B" class="sans">OPTIMAL AMPLITUDE a*</text>
+                  </svg>
+                </div>
               </div>
             </div>
           </div>
@@ -169,15 +299,15 @@
 
           <div class="grid-3">
             <div class="card navy-bar">
-              <div class="card-h">1. Proven Feasibility</div>
+              <div class="card-h"><svg class="ch-ico"><use href="#ico-brain"/></svg>1. Proven Feasibility</div>
               <p>Causal 20 ms / 100 ms envelopes and all 3 financial solvers run live on real Percept&trade; LFPs with zero look-ahead bias.</p>
             </div>
             <div class="card gold-bar">
-              <div class="card-h">2. Dynamic Coupling</div>
+              <div class="card-h"><svg class="ch-ico"><use href="#ico-sliders"/></svg>2. Dynamic Coupling</div>
               <p>One amplitude $a$ drives <b>EVT tail risk</b>, <b>Option adaptivity</b>, and <b>Game Theory utility</b> together in real time.</p>
             </div>
             <div class="card crimson-bar">
-              <div class="card-h">3. Honest Scope &rarr; Next</div>
+              <div class="card-h"><svg class="ch-ico"><use href="#ico-cohort"/></svg>3. Honest Scope &rarr; Next</div>
               <p>Completed on a single sample subject; next phase expands to a <b>multi-subject cohort</b> for clinical generalization.</p>
             </div>
           </div>
@@ -232,12 +362,30 @@
 
             <div class="col">
               <div class="card gold-bar">
-                <div class="card-h">Why Averages Mislead</div>
-                <p>Two contacts with identical <b>mean $\beta$</b> can have very different heavy tails ($\xi > 0$). CVaR exposes hidden breakthrough bursts.</p>
+                <div class="card-h"><svg class="ch-ico"><use href="#ico-wave"/></svg>Why Averages Mislead</div>
+                <div class="card-art-row">
+                  <div class="card-art-text">
+                    <p>Two contacts with identical <b>mean $\beta$</b> can have very different heavy tails ($\xi > 0$). CVaR exposes hidden breakthrough bursts.</p>
+                  </div>
+                  <!-- Editorial Cartoon: Calm Average Sea vs Huge 5% Tail Wave -->
+                  <svg class="spot-art" width="144" height="92" viewBox="0 0 150 96" aria-label="Editorial cartoon of calm average line versus extreme burst wave">
+                    <rect x="2" y="2" width="146" height="92" rx="10" fill="#FFFFFF" stroke="#E6D6AE" stroke-width="1.4"/>
+                    <!-- Dashed Average Sea Line -->
+                    <line x1="10" y1="62" x2="140" y2="62" stroke="#64748B" stroke-width="1.6" stroke-dasharray="4 3"/>
+                    <text x="14" y="34" font-size="9.2" font-weight="700" fill="#64748B" class="sans">Mean β</text>
+                    <!-- Tiny Boat on Calm Average -->
+                    <path d="M26 61 L50 61 L46 67 L30 67 Z" fill="#0B1D3A"/>
+                    <path d="M38 61 L38 47 L47 57 Z" fill="#C9972C"/>
+                    <!-- Giant Crimson Tail Wave -->
+                    <path d="M58 68 Q78 66 90 42 Q102 14 122 18 Q112 28 118 38 Q128 48 140 68 L140 84 L10 84 L10 68 Z" fill="#B81D33" fill-opacity="0.20"/>
+                    <path d="M10 68 L58 68 Q78 66 90 42 Q102 14 122 18 Q112 28 118 38 Q128 48 140 68" fill="none" stroke="#B81D33" stroke-width="2.4" stroke-linecap="round"/>
+                    <text x="98" y="80" text-anchor="middle" font-size="8.6" font-weight="700" fill="#B81D33" class="sans">WORST 5% TAIL</text>
+                  </svg>
+                </div>
               </div>
 
               <div class="card crimson-bar grow">
-                <div class="card-h">Risk-Aware Selection Rules</div>
+                <div class="card-h"><svg class="ch-ico"><use href="#ico-shield"/></svg>Risk-Aware Selection Rules</div>
                 <ul>
                   <li><b>Min CVaR:</b> Lowest average worst-5% burst severity.</li>
                   <li><b>Risk-Budget Pick:</b> Lowest energy with $P(\text{breach in } H) \le \varepsilon$.</li>
@@ -270,7 +418,7 @@
           <div class="split-36">
             <div class="col">
               <div class="card soft">
-                <div class="card-h">Live Risk Controls</div>
+                <div class="card-h"><svg class="ch-ico"><use href="#ico-sliders"/></svg>Live Risk Controls</div>
                 <div class="ctrl-row">
                   <div class="ctrl-top"><span>Amplitude $a$</span><span class="ctrl-val" id="evt-a-val">2.0 mA</span></div>
                   <input type="range" id="evt-a" min="0" max="4.5" step="0.1" value="2.0" />
@@ -352,7 +500,7 @@
 
             <div class="col">
               <div class="card gold-bar">
-                <div class="card-h">Why Recombining Binomial Trees Work</div>
+                <div class="card-h"><svg class="ch-ico"><use href="#ico-tree"/></svg>Why Recombining Binomial Trees Work</div>
                 <ul>
                   <li><b>Mean reversion built in:</b> Brain $\beta$ reverts quickly toward $\theta(a)$ on a ~150 ms timescale.</li>
                   <li><b>Real-Option DP:</b> Backward induction over <code>(&beta;, mA)</code> yields an optimal switching policy $a^*(x)$.</li>
@@ -360,9 +508,29 @@
               </div>
 
               <div class="card crimson-bar grow">
-                <div class="card-h">The Clinical Decision It Answers</div>
-                <p><i>&ldquo;Is this contact worth running in closed-loop adaptive mode, or is fixed stimulation just as good?&rdquo;</i></p>
-                <p style="margin-top:4px;"><b>$\mathrm{Am}-\mathrm{Eu}$ answers that quantitatively</b> from a single titration recording.</p>
+                <div class="card-h"><svg class="ch-ico"><use href="#ico-bolt"/></svg>The Clinical Decision It Answers</div>
+                <div class="card-art-row">
+                  <div class="card-art-text">
+                    <p><i>&ldquo;Is this contact worth running in closed-loop adaptive mode, or is fixed stimulation just as good?&rdquo;</i></p>
+                    <p style="margin-top:4px;"><b>$\mathrm{Am}-\mathrm{Eu}$ answers that quantitatively</b> from a single titration recording.</p>
+                  </div>
+                  <!-- Editorial Cartoon: Passive European Clock vs Active American Lightning Trigger -->
+                  <svg class="spot-art" width="144" height="106" viewBox="0 0 150 112" aria-label="European passive cDBS versus American adaptive DBS cartoon">
+                    <rect x="2" y="2" width="146" height="108" rx="10" fill="#FFFFFF" stroke="#E7C3C9" stroke-width="1.4"/>
+                    <!-- Left: European Wait (Navy) -->
+                    <rect x="10" y="12" width="58" height="62" rx="7" fill="#EEF2F7" stroke="#0B1D3A" stroke-width="1.5"/>
+                    <circle cx="39" cy="36" r="13" fill="#FFFFFF" stroke="#0B1D3A" stroke-width="1.8"/>
+                    <path d="M39 28v8l5 3" stroke="#0B1D3A" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    <text x="39" y="65" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B1D3A" class="sans">Eu · Wait</text>
+                    <!-- Right: American Act Now (Crimson/Gold) -->
+                    <rect x="82" y="12" width="58" height="62" rx="7" fill="#FBF7EC" stroke="#C9972C" stroke-width="1.8"/>
+                    <path d="M113 21 L101 38 h9 l-2 13 13-18 h-9 l1-12z" fill="#B81D33"/>
+                    <text x="111" y="65" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9E6F12" class="sans">Am · Act</text>
+                    <!-- Bottom Spread Pill -->
+                    <rect x="10" y="82" width="130" height="20" rx="10" fill="#B81D33"/>
+                    <text x="75" y="95.5" text-anchor="middle" font-size="8.8" font-weight="700" fill="#FFFFFF" class="sans">Am − Eu = aDBS Value</text>
+                  </svg>
+                </div>
               </div>
             </div>
           </div>
@@ -389,7 +557,7 @@
           <div class="split-36">
             <div class="col">
               <div class="card soft">
-                <div class="card-h">Live Option Controls</div>
+                <div class="card-h"><svg class="ch-ico"><use href="#ico-sliders"/></svg>Live Option Controls</div>
                 <div class="ctrl-row">
                   <div class="ctrl-top"><span>Amplitude $a$</span><span class="ctrl-val" id="opt-a-val">2.0 mA</span></div>
                   <input type="range" id="opt-a" min="0" max="4.5" step="0.1" value="2.0" />
@@ -471,12 +639,35 @@
 
             <div class="col">
               <div class="card crimson-bar">
-                <div class="card-h">The Restaurant / Trading Analogy</div>
-                <p><b>20 restaurants, 60 noisy dinners:</b> Exhaustive sweeps eat at bad places forever. <b>Bandits</b> lock onto winners fast while avoiding stomach-aches (FTG).</p>
+                <div class="card-h"><svg class="ch-ico"><use href="#ico-target"/></svg>The Restaurant / Trading Analogy</div>
+                <div class="card-art-row">
+                  <div class="card-art-text">
+                    <p><b>20 restaurants, 60 noisy dinners:</b> Exhaustive sweeps eat at bad places forever. <b>Bandits</b> lock onto winners fast while avoiding stomach-aches (FTG).</p>
+                  </div>
+                  <!-- Editorial Bandit Arms Cartoon: 3 Arms (Skip / Winner ★ / Safe-Stop FTG) -->
+                  <svg class="spot-art" width="144" height="96" viewBox="0 0 150 100" aria-label="Multi-armed bandit cartoon showing winner arm and FTG stop sign">
+                    <rect x="2" y="2" width="146" height="96" rx="10" fill="#FFFFFF" stroke="#E7C3C9" stroke-width="1.4"/>
+                    <!-- Arm 1: Low -->
+                    <rect x="12" y="20" width="36" height="52" rx="6" fill="#EEF2F7" stroke="#64748B" stroke-width="1.4"/>
+                    <text x="30" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#64748B" class="sans">1.0</text>
+                    <text x="30" y="60" text-anchor="middle" font-size="9" font-weight="700" fill="#64748B" class="sans">Skip</text>
+                    <!-- Arm 2: Winner (Gold Star) -->
+                    <rect x="57" y="12" width="38" height="60" rx="6" fill="#FBF7EC" stroke="#C9972C" stroke-width="2.2"/>
+                    <text x="76" y="34" text-anchor="middle" font-size="16" fill="#C9972C">★</text>
+                    <text x="76" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#0B1D3A" class="sans">2.5</text>
+                    <text x="76" y="65" text-anchor="middle" font-size="9" font-weight="700" fill="#9E6F12" class="sans">LOCK</text>
+                    <!-- Arm 3: Unsafe FTG (Crimson Stop) -->
+                    <rect x="104" y="20" width="34" height="52" rx="6" fill="#FBF0F2" stroke="#B81D33" stroke-width="1.6"/>
+                    <circle cx="121" cy="40" r="9" fill="none" stroke="#B81D33" stroke-width="2"/>
+                    <line x1="115" y1="34" x2="127" y2="46" stroke="#B81D33" stroke-width="2"/>
+                    <text x="121" y="62" text-anchor="middle" font-size="9" font-weight="700" fill="#B81D33" class="sans">FTG!</text>
+                    <text x="75" y="89" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0B1D3A" class="sans">SAFE-UCB / THOMPSON</text>
+                  </svg>
+                </div>
               </div>
 
               <div class="card gold-bar grow">
-                <div class="card-h">Why 7 Rules Vote Together</div>
+                <div class="card-h"><svg class="ch-ico"><use href="#ico-crown"/></svg>Why 7 Rules Vote Together</div>
                 <ul>
                   <li><b>Consensus = Confidence:</b> When 6&ndash;7 independent rules agree, the choice is robust.</li>
                   <li><b>Dissent = Insight:</b> Splits reveal <i>which</i> clinical priority drives the difference.</li>
@@ -507,7 +698,7 @@
           <div class="split-36">
             <div class="col">
               <div class="card soft">
-                <div class="card-h">Clinical Weights &amp; Presets</div>
+                <div class="card-h"><svg class="ch-ico"><use href="#ico-sliders"/></svg>Clinical Weights &amp; Presets</div>
                 <div class="seg-btns">
                   <button class="seg-btn active" data-gt-preset="balanced">Balanced</button>
                   <button class="seg-btn" data-gt-preset="efficacy">Efficacy</button>
@@ -650,15 +841,15 @@
 
           <div class="grid-3">
             <div class="card navy-bar">
-              <div class="card-h">Interactive Visual DAG</div>
+              <div class="card-h"><svg class="ch-ico"><use href="#ico-brain"/></svg>Interactive Visual DAG</div>
               <p>Click contacts on the <b>SenSight&trade; lead</b>; every linked plot, frontier, and consensus board updates live.</p>
             </div>
             <div class="card teal-bar">
-              <div class="card-h">Zero-Server Privacy</div>
+              <div class="card-h"><svg class="ch-ico"><use href="#ico-lock"/></svg>Zero-Server Privacy</div>
               <p>Our <b>Pyodide / WebAssembly</b> build (<code>Titra</code>) runs Python locally in the clinic browser&mdash;no PHI ever leaves.</p>
             </div>
             <div class="card gold-bar">
-              <div class="card-h">Future Quant Modules</div>
+              <div class="card-h"><svg class="ch-ico"><use href="#ico-spark"/></svg>Future Quant Modules</div>
               <p>Companion prototypes (<b>Merton Credit, Altman Z, Copulas, Black&ndash;Litterman</b>) are ready to benchmark at cohort scale.</p>
             </div>
           </div>
@@ -684,7 +875,7 @@
         <div class="s-body">
           <div class="grid-2">
             <div class="card navy-bar">
-              <div class="card-h">Phase 1 (Done) vs. Phase 2 (Next)</div>
+              <div class="card-h"><svg class="ch-ico"><use href="#ico-scale"/></svg>Phase 1 (Done) vs. Phase 2 (Next)</div>
               <table class="etbl">
                 <thead>
                   <tr><th style="width:28%">Axis</th><th style="width:33%">Feasibility Study</th><th>Cohort Expansion</th></tr>
@@ -711,8 +902,33 @@
               </div>
 
               <div class="card teal-bar">
-                <div class="card-h">Already Engineered to Scale</div>
-                <p>Automated Python &amp; browser-WASM pipelines ingest hundreds of Percept&trade; JSON files with <b>zero rewrite</b>.</p>
+                <div class="card-h"><svg class="ch-ico"><use href="#ico-cohort"/></svg>Already Engineered to Scale</div>
+                <div class="card-art-row">
+                  <div class="card-art-text">
+                    <p>Automated Python &amp; browser-WASM pipelines ingest hundreds of Percept&trade; JSON files with <b>zero rewrite</b>.</p>
+                  </div>
+                  <!-- Editorial Cartoon: 1 Subject -> Multi-Subject Cohort Constellation -->
+                  <svg class="spot-art" width="144" height="84" viewBox="0 0 150 88" aria-label="Scaling from single subject to multi-subject cohort illustration">
+                    <rect x="2" y="2" width="146" height="84" rx="10" fill="#FFFFFF" stroke="#BFDADA" stroke-width="1.4"/>
+                    <!-- 1 Subject Node -->
+                    <circle cx="28" cy="40" r="13" fill="#0B1D3A"/>
+                    <text x="28" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF" class="sans">N=1</text>
+                    <!-- Arrow -->
+                    <path d="M46 40 H72 M66 34 L73 40 L66 46" fill="none" stroke="#146B6B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Cohort Cluster -->
+                    <g fill="#146B6B" stroke="#FFFFFF" stroke-width="1.4">
+                      <circle cx="94" cy="24" r="7.5"/>
+                      <circle cx="114" cy="20" r="7.5"/>
+                      <circle cx="132" cy="28" r="7.5"/>
+                      <circle cx="90" cy="44" r="7.5"/>
+                      <circle cx="110" cy="40" r="8.5" fill="#B81D33"/>
+                      <circle cx="130" cy="48" r="7.5"/>
+                      <circle cx="100" cy="60" r="7.5"/>
+                      <circle cx="120" cy="62" r="7.5"/>
+                    </g>
+                    <text x="75" y="79" text-anchor="middle" font-size="9.2" font-weight="700" fill="#146B6B" class="sans">STN + GPi COHORT SCALE</text>
+                  </svg>
+                </div>
               </div>
             </div>
           </div>
@@ -738,19 +954,19 @@
         <div class="s-body">
           <div class="grid-2">
             <div class="card navy-bar">
-              <div class="card-h">1. Extreme Value Theory</div>
+              <div class="card-h"><svg class="ch-ico"><use href="#ico-shield"/></svg>1. Extreme Value Theory</div>
               <p><b>VaR, CVaR &amp; GPD tails</b> guard against the severe breakthrough bursts patients actually feel&mdash;beyond averages.</p>
             </div>
             <div class="card gold-bar">
-              <div class="card-h">2. Binomial &amp; Option Theory</div>
+              <div class="card-h"><svg class="ch-ico"><use href="#ico-tree"/></svg>2. Binomial &amp; Option Theory</div>
               <p><b>CRR lattices &amp; American early exercise</b> price the exact value of adaptive DBS ($\mathrm{Am}-\mathrm{Eu}$).</p>
             </div>
             <div class="card crimson-bar">
-              <div class="card-h">3. Game &amp; Bandit Theory</div>
+              <div class="card-h"><svg class="ch-ico"><use href="#ico-crown"/></svg>3. Game &amp; Bandit Theory</div>
               <p><b>Safe-UCB &amp; 7-rule consensus</b> cut titration waste and separate measurement from clinical values.</p>
             </div>
             <div class="card teal-bar">
-              <div class="card-h">4. Feasibility &rarr; Generalization</div>
+              <div class="card-h"><svg class="ch-ico"><use href="#ico-cohort"/></svg>4. Feasibility &rarr; Generalization</div>
               <p>Single-subject proof-of-concept is live today; <b>multi-subject cohort expansion</b> with blinded outcomes is next.</p>
             </div>
           </div>
@@ -792,6 +1008,6 @@
     <div class="ov-grid" id="overview-grid"></div>
   </div>
 
-  <script src="./app.js?v=20261213c"></script>
+  <script src="./app.js?v=20261215a"></script>
 </body>
 </html>
